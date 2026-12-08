@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>API Documentation – BoostPanel Standard Reseller API</title>
+  <meta name="description" content="Official documentation for BoostPanel SMM API v2. Automate social media marketing orders with RESTful JSON API.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%231877F2'/%3E%3Cg fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z'/%3E%3Cpath d='m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z'/%3E%3Cpath d='M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0'/%3E%3Cpath d='M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  
+  <header class="main-header">
+    <div class="nav-container">
+      <button class="icon-btn js-menu-toggle bp-menu-btn" type="button" title="Open menu" aria-label="Open menu" aria-expanded="false"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg></button><button class="icon-btn js-rail-toggle rail-toggle-public" title="Collapse side menu" aria-label="Collapse side menu" aria-expanded="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+      <a href="/" class="brand-logo">
+        <span class="brand-mark"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg></span>
+        <span>BoostPanel</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/services">Services</a></li>
+        <li><a href="/api-docs" class="active">API Docs</a></li>
+        <li><a href="/terms">Terms</a></li>
+        <li><a href="/faq">FAQ</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="btn btn-outline btn-sm" id="currencyToggleBtn">$ USD</button>
+        <button class="icon-btn" id="themeToggleBtn"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="public-layout">
+    <aside class="sidebar sidebar--public">
+      <a class="sidebar-brand" href="/"><span class="brand-mark"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg></span><span>BoostPanel</span></a>
+      <div class="sidebar-collapse-row"><button class="sidebar-collapse-btn js-rail-toggle" title="Collapse side menu" aria-label="Collapse side menu"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button></div>
+      <div class="sidebar-title">Panel</div>
+      <a class="sidebar-link" href="/"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span class="sidebar-label">Home</span></a>
+      <a class="sidebar-link" href="/services"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" x2="21" y1="6" y2="6"/><line x1="8" x2="21" y1="12" y2="12"/><line x1="8" x2="21" y1="18" y2="18"/><line x1="3" x2="3.01" y1="6" y2="6"/><line x1="3" x2="3.01" y1="12" y2="12"/><line x1="3" x2="3.01" y1="18" y2="18"/></svg><span class="sidebar-label">Services</span></a>
+      <a class="sidebar-link active" href="/api-docs"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg><span class="sidebar-label">API Docs</span></a>
+      <div class="sidebar-title">Account &amp; Help</div><a class="sidebar-link" href="/login"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span class="sidebar-label">Sign In</span></a><a class="sidebar-link" href="/register"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 21a8 8 0 0 1 13.292-6"/><circle cx="10" cy="8" r="5"/><path d="M19 16v6"/><path d="M22 19h-6"/></svg><span class="sidebar-label">Create Account</span></a><a class="sidebar-link" href="/terms"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg><span class="sidebar-label">Terms</span></a>
+      <a class="sidebar-link" href="/faq"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg><span class="sidebar-label">FAQ</span></a>
+    </aside>
+    <div class="public-content">
+
+  
+  <main class="section-wrapper" style="max-width: 960px;">
+    <div class="section-header left" style="margin-bottom: 40px;">
+      <div class="section-tag">Developers &amp; Resellers</div>
+      <h1 class="section-title">Standard SMM Reseller API v2</h1>
+      <p class="section-subtitle">
+        Integrate BoostPanel services directly into your website, child panel, or bot. Fully compatible with Perfect Panel, RentalPanel, and standard SMM scripts.
+      </p>
+    </div>
+
+    
+    <div class="doc-card">
+      <h3>API Connection Details</h3>
+      <table class="param-table" style="margin-bottom: 0;">
+        <tr>
+          <td style="width: 180px; font-weight: 600;">HTTP Method</td>
+          <td><code>POST</code></td>
+        </tr>
+        <tr>
+          <td style="font-weight: 600;">API URL</td>
+          <td><span class="api-endpoint-badge">https://www.safollow.com/api/v2</span> (or <code>/api</code>)</td>
+        </tr>
+        <tr>
+          <td style="font-weight: 600;">Response Format</td>
+          <td><code>JSON</code></td>
+        </tr>
+        <tr>
+          <td style="font-weight: 600;">Authentication</td>
+          <td>Pass your secret <code>key</code> in the POST request body</td>
+        </tr>
+      </table>
+    </div>
+
+    
+    <div class="doc-card" style="background: rgba(52, 199, 89, 0.08);">
+      <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 12px;">
+        <h3 style="margin: 0;">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg> Official Multi-Language SDKs
+        </h3>
+        <span class="badge" style="background: rgba(52, 199, 89, 0.16); color: #248a3d;">Zero External Dependencies</span>
+      </div>
+      <p style="margin-bottom: 16px;">
+        Integrate BoostPanel into your application in seconds using our official SDKs with built-in retry handling and TypeScript definitions.
+      </p>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px;">
+        <div class="sdk-card">
+          <div style="font-weight: 700; margin-bottom: 6px;">Node.js SDK</div>
+          <code>const client = new SafollowClient(key);</code>
+          <span style="font-size: 0.78rem; color: var(--text-muted);">Located in: <code>sdk/node/index.js</code></span>
+        </div>
+        <div class="sdk-card">
+          <div style="font-weight: 700; margin-bottom: 6px;">Python SDK</div>
+          <code>client = SafollowClient(key)</code>
+          <span style="font-size: 0.78rem; color: var(--text-muted);">Located in: <code>sdk/python/boostpanel.py</code></span>
+        </div>
+        <div class="sdk-card">
+          <div style="font-weight: 700; margin-bottom: 6px;">PHP SDK</div>
+          <code>$client = new SafollowClient($key);</code>
+          <span style="font-size: 0.78rem; color: var(--text-muted);">Located in: <code>sdk/php/Safollow.php</code></span>
+        </div>
+      </div>
+    </div>
+
+    
+    <div class="doc-card">
+      <h3>1. Service List</h3>
+      <p>Retrieve all available active services, rates, and limits.</p>
+
+      <table class="param-table">
+        <thead>
+          <tr>
+            <th>Parameter</th>
+            <th>Type</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>key</code></td>
+            <td>String</td>
+            <td>Your unique API Key</td>
+          </tr>
+          <tr>
+            <td><code>action</code></td>
+            <td>String</td>
+            <td><code>services</code></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <strong>Example Response:</strong>
+      <pre class="code-box">[
+  {
+    "service": 2374,
+    "name": "Facebook Post Like 👍 | Page Data | Instant | Speed 5-10k Day | Non Drop | No Refill",
+    "type": "Default",
+    "category": "Facebook Reaction👍❤️😍 | Vn Page Data & Non Drop (Sv1)",
+    "rate": "0.1851",
+    "min": "50",
+    "max": "100000",
+    "refill": false,
+    "cancel": false
+  },
+  {
+    "service": 2211,
+    "name": "Facebook Followers | 100% Hidden | Instant I Speed 50k Day | Non Drop | 30 Day Refill",
+    "type": "Default",
+    "category": "Facebook Follower | 100% Hidden+Cheap",
+    "rate": "0.1662",
+    "min": "100",
+    "max": "50000",
+    "refill": true,
+    "cancel": false
+  }
+]</pre>
+    </div>
+
+    
+    <div class="doc-card">
+      <h3>2. Add Order</h3>
+      <p>Place a new single order for any service.</p>
+
+      <table class="param-table">
+        <thead>
+          <tr>
+            <th>Parameter</th>
+            <th>Type</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>key</code></td>
+            <td>String</td>
+            <td>Your unique API Key</td>
+          </tr>
+          <tr>
+            <td><code>action</code></td>
+            <td>String</td>
+            <td><code>add</code></td>
+          </tr>
+          <tr>
+            <td><code>service</code></td>
+            <td>Integer</td>
+            <td>Service ID (e.g. <code>2374</code>)</td>
+          </tr>
+          <tr>
+            <td><code>link</code></td>
+            <td>String</td>
+            <td>Target URL (profile, post, channel, video)</td>
+          </tr>
+          <tr>
+            <td><code>quantity</code></td>
+            <td>Integer</td>
+            <td>Needed quantity (must respect min and max)</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <strong>Example Response:</strong>
+      <pre class="code-box">{
+  "order": 149204
+}</pre>
+    </div>
+
+    
+    <div class="doc-card">
+      <h3>3. Order Status</h3>
+      <p>Check the real-time fulfillment status of one or multiple orders.</p>
+
+      <table class="param-table">
+        <thead>
+          <tr>
+            <th>Parameter</th>
+            <th>Type</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>key</code></td>
+            <td>String</td>
+            <td>Your unique API Key</td>
+          </tr>
+          <tr>
+            <td><code>action</code></td>
+            <td>String</td>
+            <td><code>status</code></td>
+          </tr>
+          <tr>
+            <td><code>order</code></td>
+            <td>Integer</td>
+            <td>Single order ID (e.g. <code>149204</code>)</td>
+          </tr>
+          <tr>
+            <td><code>orders</code></td>
+            <td>String</td>
+            <td>(Optional) Comma-separated order IDs: <code>149204,149205</code></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <strong>Example Response (Single Order):</strong>
+      <pre class="code-box">{
+  "charge": "0.1851",
+  "start_count": "1520",
+  "status": "In progress",
+  "remains": "850",
+  "currency": "USD"
+}</pre>
+
+      <strong>Example Response (Multiple Orders):</strong>
+      <pre class="code-box">{
+  "149204": {
+    "charge": "0.1851",
+    "start_count": "1520",
+    "status": "Completed",
+    "remains": "0",
+    "currency": "USD"
+  },
+  "149205": {
+    "charge": "0.3324",
+    "start_count": "0",
+    "status": "Pending",
+    "remains": "2000",
+    "currency": "USD"
+  }
+}</pre>
+    </div>
+
+    
+    <div class="doc-card">
+      <h3>4. User Balance</h3>
+      <p>Check your account's remaining credit balance.</p>
+
+      <table class="param-table">
+        <thead>
+          <tr>
+            <th>Parameter</th>
+            <th>Type</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>key</code></td>
+            <td>String</td>
+            <td>Your unique API Key</td>
+          </tr>
+          <tr>
+            <td><code>action</code></td>
+            <td>String</td>
+            <td><code>balance</code></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <strong>Example Response:</strong>
+      <pre class="code-box">{
+  "balance": "84.2500",
+  "currency": "USD"
+}</pre>
+    </div>
+
+    
+    <div class="doc-card">
+      <h3>Python Integration Example</h3>
+      <pre class="code-box">import requests
+
+API_URL = "http://localhost:3000/api/v2"
+API_KEY = "YOUR_API_KEY_HERE"
+
+# 1. Check Balance
+res = requests.post(API_URL, data={"key": API_KEY, "action": "balance"})
+print("Balance:", res.json())
+
+# 2. Add an Order
+order_data = {
+    "key": API_KEY,
+    "action": "add",
+    "service": 2374,
+    "link": "https://www.facebook.com/example/posts/123",
+    "quantity": 1000
+}
+order_res = requests.post(API_URL, data=order_data).json()
+print("Order placed:", order_res)
+
+# 3. Check Order Status
+if "order" in order_res:
+    status_res = requests.post(API_URL, data={
+        "key": API_KEY,
+        "action": "status",
+        "order": order_res["order"]
+    }).json()
+    print("Status:", status_res)</pre>
+    </div>
+  </main>
+
+  
+  <div class="modal-overlay" id="authModal">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeAuthModal()">&times;</button>
+      <h3 id="authModalTitle" style="font-size: 1.4rem; font-weight: 800; margin-bottom: 6px;">Welcome Back</h3>
+      <p style="color: var(--text-muted); font-size: 0.88rem; margin-bottom: 20px;">Access your SMM dashboard and manage your orders.</p>
+      <div id="authErrorMsg" style="display: none; background: rgba(255, 59, 48, 0.12); color: var(--danger); padding: 10px 14px; border-radius: var(--radius-sm); font-size: 0.85rem; margin-bottom: 16px;"></div>
+
+      <form onsubmit="handleAuthSubmit(event)">
+        <div class="form-group">
+          <label class="form-label">Username</label>
+          <input type="text" class="form-control" id="authUsername" placeholder="Enter username" required>
+        </div>
+        <div class="form-group" id="authEmailGroup" style="display: none;">
+          <label class="form-label">Email Address</label>
+          <input type="email" class="form-control" id="authEmail" placeholder="name@example.com">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <input type="password" class="form-control" id="authPassword" placeholder="Enter password" required>
+        </div>
+        <button type="submit" class="btn btn-primary" id="authSubmitBtn" style="width: 100%; padding: 12px; margin-top: 8px;">
+          Sign In to Dashboard
+        </button>
+        <div id="authSwitchText" style="text-align: center; margin-top: 16px; font-size: 0.88rem; color: var(--text-muted);">
+          Don't have an account? <a href="javascript:void(0)" onclick="openAuthModal('signup')">Register Free</a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  </div>
+  </div>
+
+  <footer class="main-footer">
+  <div class="footer-payments">
+    <span class="footer-payments-label">We accept</span>
+    <div class="payment-logos">
+      <span class="pay-text">VISA</span>
+      <span class="pay-text">Mastercard</span>
+      <span class="pay-logo-chip pay-logo-chip--bkash"><img src="/img/payments/bkash.svg" alt="bKash" onerror="this.closest('.pay-logo-chip').classList.add('pay-logo-missing')"><span class="pay-logo-fallback">bKash</span></span>
+      <span class="pay-logo-chip pay-logo-chip--nagad"><img src="/img/payments/nagad.svg" alt="Nagad" onerror="this.closest('.pay-logo-chip').classList.add('pay-logo-missing')"><span class="pay-logo-fallback">Nagad</span></span>
+      <span class="pay-logo-chip pay-logo-chip--rocket"><img src="/img/payments/rocket.svg" alt="Rocket" onerror="this.closest('.pay-logo-chip').classList.add('pay-logo-missing')"><span class="pay-logo-fallback">Rocket</span></span>
+      <span class="pay-logo-chip pay-logo-chip--binance"><img src="/img/payments/binance.svg" alt="Binance" onerror="this.closest('.pay-logo-chip').classList.add('pay-logo-missing')"><span class="pay-logo-fallback">Binance</span></span>
+      <span class="pay-logo-chip pay-logo-chip--usdt"><img src="/img/payments/usdt.svg" alt="USDT Tether" onerror="this.closest('.pay-logo-chip').classList.add('pay-logo-missing')"><span class="pay-logo-fallback">USDT Tether</span></span>
+      <span class="pay-logo-chip pay-logo-chip--pm pay-logo-chip--white"><img src="/img/payments/perfect-money.png" alt="Perfect Money" onerror="this.closest('.pay-logo-chip').classList.add('pay-logo-missing')"><span class="pay-logo-fallback">Perfect Money</span></span>
+      <span class="pay-logo-chip pay-logo-chip--white"><img src="/img/payments/payeer.png" alt="Payeer" onerror="this.closest('.pay-logo-chip').classList.add('pay-logo-missing')"><span class="pay-logo-fallback">Payeer</span></span>
+    </div>
+  </div>
+    <div style="text-align:center;padding:0 24px 20px"><a href="/support" class="btn btn-glass-black" style="margin-bottom:16px">Contact Support</a></div>
+    <div class="footer-bottom">
+      <div>&copy; 2026 BoostPanel. All Rights Reserved.</div>
+      <div>High-speed SMM reseller panel.</div>
+    </div>
+  </footer>
+
+  
+  <nav class="mobile-tabbar">
+    <div class="mobile-tabbar-inner">
+      <a href="/" class="tabbar-link">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        Home
+      </a>
+      <a href="/services" class="tabbar-link">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" x2="21" y1="6" y2="6"/><line x1="8" x2="21" y1="12" y2="12"/><line x1="8" x2="21" y1="18" y2="18"/><line x1="3" x2="3.01" y1="6" y2="6"/><line x1="3" x2="3.01" y1="12" y2="12"/><line x1="3" x2="3.01" y1="18" y2="18"/></svg>
+        Services
+      </a>
+      <a href="/dashboard#new-order" class="tabbar-link">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+        New Order
+      </a>
+      <a href="/dashboard#add-funds" class="tabbar-link">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></svg>
+        Funds
+      </a>
+      <a href="/dashboard#tickets" class="tabbar-link">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5Zm0 0a9 9 0 0 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3Z"/><path d="M21 16v2a4 4 0 0 1-4 4h-5"/></svg>
+        Tickets
+      </a>
+    </div>
+  </nav>
+
+  <script src="/js/bp-dropdown.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+node_modules/
+boostpanel.db
+boostpanel.db-shm
+boostpanel.db-wal
+.env
+.verify/
+.DS_Store
+rust_engine/target/
+*.log

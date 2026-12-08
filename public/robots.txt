@@ -1,0 +1,7 @@
+# BoostPanel — SMM reseller panel. Crawlers: public pages and API docs are
+# fine; admin, auth and per-user areas are off-limits.
+User-agent: *
+Disallow: /admin*
+Disallow: /auth*
+Disallow: /user*
+Allow: /

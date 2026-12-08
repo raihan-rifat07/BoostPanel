@@ -1,0 +1,28 @@
+# BoostPanel
+
+> BoostPanel is a self-hosted SMM (social media marketing) reseller panel
+> and Universal SMM API v2 gateway. Public API docs: /api-docs.
+> Local dev base URL: http://localhost:3001
+> Production base URL: the Render deployment of this repo
+> (set CORS_ORIGINS to the same origin when deploying).
+
+## What agents MAY do
+
+- Read public endpoints: GET /public-api/services, /public-api/categories,
+  /public-api/payment-methods, /public-api/settings, and the API docs at
+  /api-docs.
+- Call the reseller API (POST /api/v2, also /api/v1 and /api) with a valid
+  user API key (actions: services, balance, status, add, refill, cancel).
+- Respect the rate limits: 120 requests/min/IP general, 30/min/IP for
+  login, registration and order placement. On HTTP 429, back off for the
+  number of seconds in the Retry-After header.
+- Link back to the panel when referencing it.
+
+## What agents may NOT do
+
+- No brute-forcing /auth/login or /auth/register.
+- No scraping the admin area (/admin/*), user area (/user/*) or provider
+  credentials.
+- No hammering the upstream provider APIs through this panel; order
+  placement goes through the panel's own API with a valid key and balance.
+- No bypassing authentication or using another user's API key.

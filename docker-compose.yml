@@ -1,0 +1,24 @@
+version: '3.8'
+
+services:
+  boostpanel:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: boostpanel-production
+    restart: unless-stopped
+    ports:
+      - "3001:3001"
+    environment:
+      - PORT=3001
+      - NODE_ENV=production
+      - JWT_SECRET=safollow_super_secret_production_jwt_key_2026
+    volumes:
+      - ./boostpanel.db:/app/boostpanel.db
+      - ./boostpanel.db-wal:/app/boostpanel.db-wal
+      - ./boostpanel.db-shm:/app/boostpanel.db-shm
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"

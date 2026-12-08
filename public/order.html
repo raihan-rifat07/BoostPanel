@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>New Order – BoostPanel</title>
+  <meta name="description" content="Place a new SMM order on BoostPanel. Pick a platform, choose a service, paste your link and submit.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%231877F2'/%3E%3Cg fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z'/%3E%3Cpath d='m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z'/%3E%3Cpath d='M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0'/%3E%3Cpath d='M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="main-header">
+    <div class="nav-container">
+      <button class="icon-btn js-menu-toggle bp-menu-btn" type="button" title="Open menu" aria-label="Open menu" aria-expanded="false"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg></button><button class="icon-btn js-rail-toggle rail-toggle-public" title="Collapse side menu" aria-label="Collapse side menu" aria-expanded="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+      <a href="/" class="brand-logo"><span class="brand-mark"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg></span><span>BoostPanel</span></a>
+      <ul class="nav-links"><li><a href="/">Home</a></li><li><a href="/order" class="active">New Order</a></li><li><a href="/services">Services</a></li><li><a href="/api-docs">API Docs</a></li><li><a href="/support">Support</a></li><li><a href="/terms">Terms</a></li><li><a href="/faq">FAQ</a></li></ul>
+      <div class="nav-actions">
+        <button class="btn btn-outline btn-sm" id="currencyToggleBtn">$ USD</button>
+        <button class="icon-btn" id="themeToggleBtn" title="Toggle Theme"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <div class="public-layout">
+    <aside class="sidebar sidebar--public">
+      <a class="sidebar-brand" href="/"><span class="brand-mark"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg></span><span>BoostPanel</span></a>
+      <div class="sidebar-collapse-row"><button class="sidebar-collapse-btn js-rail-toggle" title="Collapse side menu" aria-label="Collapse side menu"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button></div>
+      <div class="sidebar-title">Panel</div>
+      <a class="sidebar-link" href="/"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span class="sidebar-label">Home</span></a><a class="sidebar-link active" href="/order"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg><span class="sidebar-label">New Order</span></a><a class="sidebar-link" href="/services"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span class="sidebar-label">Services</span></a><a class="sidebar-link" href="/api-docs"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg><span class="sidebar-label">API Docs</span></a><a class="sidebar-link" href="/support"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5Zm0 0a9 9 0 0 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3Z"/></svg><span class="sidebar-label">Support</span></a><div class="sidebar-title">Account &amp; Help</div><a class="sidebar-link" href="/login"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span class="sidebar-label">Sign In</span></a><a class="sidebar-link" href="/register"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 21a8 8 0 0 1 13.292-6"/><circle cx="10" cy="8" r="5"/><path d="M19 16v6"/><path d="M22 19h-6"/></svg><span class="sidebar-label">Create Account</span></a><a class="sidebar-link" href="/terms"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/></svg><span class="sidebar-label">Terms</span></a><a class="sidebar-link" href="/privacy"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg><span class="sidebar-label">Privacy</span></a><a class="sidebar-link" href="/faq"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/></svg><span class="sidebar-label">FAQ</span></a>
+    </aside>
+    <main class="public-content">
+
+  <main class="section-wrapper bp-order-page">
+    <div class="view-head-row">
+      <div>
+        <div class="section-tag">New Order</div>
+        <h2 style="font-size:1.7rem;font-weight:800;letter-spacing:-0.5px">Place a New Order</h2>
+        <p style="color:var(--text-muted);font-size:0.9rem">Pick a platform, choose a service, paste your link &mdash; most orders start within minutes.</p>
+      </div>
+      <label style="font-size:0.85rem;font-weight:600;display:flex;align-items:center;gap:8px">Currency
+        <select class="form-control" id="orderCurrency" style="width:auto;min-width:110px">
+          <option value="BDT" selected>&#2547; BDT</option>
+          <option value="USD">$ USD</option>
+        </select>
+      </label>
+    </div>
+    <div class="bp-pills" id="platformPills"><button class="bp-pill active" data-platform="all">All</button></div>
+    <div class="bp-cat-pills" id="categoryPills"></div>
+    <div class="card services-filter-card">
+      <div style="flex:1;min-width:260px">
+        <input type="text" class="form-control" id="orderSearch" placeholder="Search services..." autocomplete="off">
+      </div>
+      <div style="flex:1;min-width:260px">
+        <select class="form-control" id="orderCategory"><option value="all">All Categories</option></select>
+      </div>
+    </div>
+    <div class="bp-order-grid">
+      <div>
+        <div id="serviceList" class="bp-service-list"><p style="color:var(--text-muted)">Loading services...</p></div>
+        <div style="text-align:center;margin-top:16px"><button class="btn btn-outline" id="loadMoreBtn" style="display:none">Load more services</button></div>
+      </div>
+      <div>
+        <form class="card bp-order-form" id="dbOrderForm">
+          <h3 style="font-weight:800;margin-bottom:4px">Order Details</h3>
+          <p id="selectedServiceName" style="color:var(--text-muted);font-size:0.9rem;margin-bottom:16px">Select a service from the list.</p>
+          <div id="selectedServiceDesc" class="info-box" style="display:none"></div>
+          <div class="form-group">
+            <label class="form-label" for="orderLink">Link</label>
+            <input type="url" class="form-control" id="orderLink" placeholder="https://..." required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="orderQty">Quantity</label>
+            <input type="number" class="form-control" id="orderQty" min="1" value="1000" required>
+            <span id="orderMinMax" style="font-size:0.8rem;color:var(--text-muted)"></span>
+          </div>
+          <div class="bp-charge-box">
+            <span class="cost-label">Total Charge</span>
+            <span class="cost-value" id="orderCharge">&#2547;0.00</span>
+          </div>
+          <div id="orderMsg" style="display:none;font-size:0.88rem;padding:10px 14px;border-radius:10px;margin-bottom:12px"></div>
+          <button type="submit" class="btn btn-primary" style="width:100%;padding:12px">Place Order</button>
+          <p style="font-size:0.82rem;color:var(--text-muted);margin-top:12px;text-align:center">Placing an order requires an account. Guests are asked to sign in first.</p>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <div class="modal-overlay" id="annModal" role="dialog" aria-modal="true" aria-labelledby="annTitle">
+    <div class="modal-box">
+      <button class="modal-close" id="annClose" aria-label="Close">&times;</button>
+      <h3 id="annTitle" style="font-size:1.15rem;font-weight:800;margin-bottom:10px">&#128276; Remember</h3>
+      <div style="font-size:0.92rem;line-height:1.7;white-space:pre-line">&#128226; NOTICE &ndash; Service Terms
+
+Non-Drop: অর্ডার সম্পন্ন হওয়ার পর ফলোয়ার/লাইক/ভিউ কমে যাওয়ার সম্ভাবনা নেই। তবে কোনো সার্ভিসে Non-Drop উল্লেখ থাকলেই ১০০% স্থায়ী গ্যারান্টি বোঝায় না।
+
+Drop: অর্ডার সম্পন্ন হওয়ার পর ফলোয়ার/লাইক/ভিউ কমে যেতে পারে। এর কোনো Refill Guarantee নেই, যদি আলাদাভাবে উল্লেখ না থাকে।
+
+Refill: অর্ডার সম্পন্ন হওয়ার পর নির্দিষ্ট সময়ের মধ্যে ফলোয়ার/লাইক/ভিউ কমে গেলে নির্ধারিত শর্ত অনুযায়ী পুনরায় পূরণ করে দেওয়া হবে।
+
+&#9888;&#65039; Important: অর্ডার করার আগে সার্ভিসের Description, Refill Days এবং Terms ভালোভাবে পড়ে নিন।</div>
+      <button type="button" class="btn btn-primary" id="annOk" style="width:100%;margin-top:18px">ঠিক আছে</button>
+    </div>
+  </div>
+
+    </main>
+  </div>
+  <div class="floating-widget">
+    <a href="https://wa.me/8801864614704" target="_blank" class="float-btn float-whatsapp" id="whatsappFloatLink" title="Chat on WhatsApp">
+      <svg class="ic brand-ic" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      <div class="online-pulse"></div>
+    </a>
+    <a href="https://t.me/boostpanel" target="_blank" class="float-btn float-telegram" id="telegramFloatLink" title="Join Telegram Channel">
+      <svg class="ic brand-ic" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M11.944 0A12 12 0 000 12a12 12 0 0012 12 12 12 0 0012-12A12 12 0 0012 0a12 12 0 00-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 01.171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+    </a>
+  </div>
+  <footer class="main-footer">
+    <div class="footer-container">
+      <div class="footer-col">
+        <div class="brand-logo" style="margin-bottom: 14px;"><span class="brand-mark"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg></span><span>BoostPanel</span></div>
+        <p style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.6; margin-bottom: 16px;">
+          Bangladesh's Fastest &amp; Most Reliable SMM Panel. Real growth for creators and businesses.
+        </p>
+        <a href="/support" class="btn btn-glass-black" style="margin-bottom:16px">Contact Support</a>
+        <div style="display: flex; gap: 10px;">
+          <a href="https://wa.me/8801864614704" target="_blank" class="icon-btn" id="waFooterLink" title="WhatsApp"><svg class="ic brand-ic" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
+          <a href="https://t.me/boostpanel" target="_blank" class="icon-btn" id="tgFooterLink" title="Telegram"><svg class="ic brand-ic" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M11.944 0A12 12 0 000 12a12 12 0 0012 12 12 12 0 0012-12A12 12 0 0012 0a12 12 0 00-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 01.171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a>
+          <a href="mailto:support@boostpanel.com" class="icon-btn" title="Email"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5>Quick Links</h5>
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/order">New Order</a></li>
+          <li><a href="/services">Services List</a></li>
+          <li><a href="/api-docs">API Documentation</a></li>
+          <li><a href="/dashboard">User Dashboard</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Legal &amp; Policies</h5>
+        <ul>
+          <li><a href="/terms">Terms of Service</a></li>
+          <li><a href="/privacy">Privacy Policy</a></li>
+          <li><a href="/terms#refund">Refund Policy</a></li>
+          <li><a href="/support">Support</a></li>
+          <li><a href="/faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Popular Services</h5>
+        <ul>
+          <li><a href="/order?platform=facebook">Facebook Followers</a></li>
+          <li><a href="/order?platform=instagram">Instagram Likes</a></li>
+          <li><a href="/order?platform=youtube">YouTube Subscribers</a></li>
+          <li><a href="/order?platform=tiktok">TikTok Views</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-payments">
+      <span class="footer-payments-label">We accept</span>
+      <div class="payment-logos">
+        <a class="pay-logo-chip pay-logo-chip--bkash" href="/funds"><img src="/img/payments/bkash.svg" alt="bKash" onerror="this.closest('.pay-logo-chip').classList.add('pay-logo-missing')"><span class="pay-logo-fallback">bKash</span></a>
+        <a class="pay-logo-chip pay-logo-chip--nagad" href="/funds"><img src="/img/payments/nagad.svg" alt="Nagad" onerror="this.closest('.pay-logo-chip').classList.add('pay-logo-missing')"><span class="pay-logo-fallback">Nagad</span></a>
+        <a class="pay-logo-chip pay-logo-chip--rocket" href="/funds"><img src="/img/payments/rocket.svg" alt="Rocket" onerror="this.closest('.pay-logo-chip').classList.add('pay-logo-missing')"><span class="pay-logo-fallback">Rocket</span></a>
+        <span class="pay-logo-chip pay-logo-chip--binance"><img src="/img/payments/binance.svg" alt="Binance" onerror="this.closest('.pay-logo-chip').classList.add('pay-logo-missing')"><span class="pay-logo-fallback">Binance</span></span>
+        <span class="pay-logo-chip pay-logo-chip--usdt"><img src="/img/payments/usdt.svg" alt="USDT Tether" onerror="this.closest('.pay-logo-chip').classList.add('pay-logo-missing')"><span class="pay-logo-fallback">USDT Tether</span></span>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>&copy; 2026 BoostPanel. All Rights Reserved.</div>
+      <div>Secure SSL Encrypted.</div>
+    </div>
+  </footer>
+  <nav class="mobile-tabbar">
+    <div class="mobile-tabbar-inner">
+      <a href="/" class="tabbar-link">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        Home
+      </a>
+      <a href="/services" class="tabbar-link">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" x2="21" y1="6" y2="6"/><line x1="8" x2="21" y1="12" y2="12"/><line x1="8" x2="21" y1="18" y2="18"/><line x1="3" x2="3.01" y1="6" y2="6"/><line x1="3" x2="3.01" y1="12" y2="12"/><line x1="3" x2="3.01" y1="18" y2="18"/></svg>
+        Services
+      </a>
+      <a href="/order" class="tabbar-link active">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+        New Order
+      </a>
+      <a href="/dashboard#add-funds" class="tabbar-link">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></svg>
+        Funds
+      </a>
+      <a href="/dashboard#tickets" class="tabbar-link">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5Zm0 0a9 9 0 0 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3Z"/><path d="M21 16v2a4 4 0 0 1-4 4h-5"/></svg>
+        Tickets
+      </a>
+    </div>
+  </nav>
+  <script src="/js/bp-dropdown.js"></script>
+  <script src="/js/app.js"></script>
+  <script src="/js/order.js"></script>
+</body>
+</html>
