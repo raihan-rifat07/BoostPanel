@@ -14,7 +14,12 @@ function authenticateToken(req, res, next) {
 
   jwt.verify(token, JWT_SECRET, (err, user) => {
     if (err) return res.status(403).json({ error: 'Forbidden: Invalid or expired token' });
-    req.user = user;
+    // Re-check the account so suspension / role changes take effect
+    // immediately instead of at token expiry (up to 30 days).
+    const fresh = db.prepare('SELECT id, username, email, role, status FROM users WHERE id = ?').get(user.id);
+    if (!fresh) return res.status(403).json({ error: 'Forbidden: Invalid or expired token' });
+    if (fresh.status !== 'active') return res.status(403).json({ error: 'Account is suspended or deactivated' });
+    req.user = { id: fresh.id, username: fresh.username, email: fresh.email, role: fresh.role };
     next();
   });
 }
@@ -32,17 +37,21 @@ function requireAdmin(req, res, next) {
 
 
 router.post('/register', heavyLimiter, (req, res) => {
-  const { username, email, password } = req.body;
-  if (!username || !email || !password) {
+  const { username, email, password } = req.body || {};
+  if (typeof username !== 'string' || typeof email !== 'string' || typeof password !== 'string' || !username || !email || !password) {
     return res.status(400).json({ error: 'Username, email and password are required' });
   }
 
-  if (username.length < 3 || username.length > 30) {
-    return res.status(400).json({ error: 'Username must be between 3 and 30 characters' });
+  if (username.length < 3 || username.length > 30 || !/^[A-Za-z0-9_.-]+$/.test(username)) {
+    return res.status(400).json({ error: 'Username must be 3-30 characters (letters, numbers, _ . - only)' });
   }
 
-  if (password.length < 6) {
-    return res.status(400).json({ error: 'Password must be at least 6 characters' });
+  if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    return res.status(400).json({ error: 'A valid email address is required' });
+  }
+
+  if (password.length < 6 || password.length > 128) {
+    return res.status(400).json({ error: 'Password must be between 6 and 128 characters' });
   }
 
   try {
@@ -61,7 +70,7 @@ router.post('/register', heavyLimiter, (req, res) => {
     const user = { id: result.lastInsertRowid, username, email, role: 'user' };
     const token = jwt.sign(user, JWT_SECRET, { expiresIn: '7d' });
 
-    res.cookie('token', token, { httpOnly: true, maxAge: 7 * 24 * 60 * 60 * 1000 });
+    res.cookie('token', token, { httpOnly: true, sameSite: 'lax', maxAge: 7 * 24 * 60 * 60 * 1000 });
     res.json({ success: true, message: 'Account registered successfully', user, token });
   } catch (err) {
     console.error('Registration error:', err);
@@ -71,8 +80,8 @@ router.post('/register', heavyLimiter, (req, res) => {
 
 
 router.post('/login', heavyLimiter, (req, res) => {
-  const { username, password, remember_me } = req.body;
-  if (!username || !password) {
+  const { username, password, remember_me } = req.body || {};
+  if (typeof username !== 'string' || typeof password !== 'string' || !username || !password) {
     return res.status(400).json({ error: 'Username and password are required' });
   }
 
@@ -95,7 +104,7 @@ router.post('/login', heavyLimiter, (req, res) => {
     const expiresIn = remember_me ? '30d' : '7d';
     const token = jwt.sign(payload, JWT_SECRET, { expiresIn });
 
-    res.cookie('token', token, { httpOnly: true, maxAge: (remember_me ? 30 : 7) * 24 * 60 * 60 * 1000 });
+    res.cookie('token', token, { httpOnly: true, sameSite: 'lax', maxAge: (remember_me ? 30 : 7) * 24 * 60 * 60 * 1000 });
     res.json({
       success: true,
       message: 'Logged in successfully',

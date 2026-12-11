@@ -533,7 +533,7 @@ Run the test suite:
 npm test
 ```
 
-`npm test` runs `test.js` and `test_extra.js` (HTTP + API checks against the app). `test_engine.js` is a separate manual check for the direct-fulfillment engine and the admin bot-accounts endpoints — it needs a running server on port 3001.
+`npm test` runs `test.js` and `test_extra.js` (HTTP + API checks against the app). It needs `JWT_SECRET` (32+ chars) set, and a fresh database seeded with `ADMIN_PASSWORD=admin123 DEMO_PASSWORD=demo1234` (local test-only values; the tests log in as the admin/demo users — note the seed requires 8+ character passwords); delete `boostpanel.db*` first if you want a clean seed. `test_engine.js` is a separate manual check for the direct-fulfillment engine and the admin bot-accounts endpoints — it needs a running server on port 3001.
 
 ## 💰 JIT Middleman Flow & Profit
 
@@ -551,7 +551,7 @@ npm test
 
 ## 🔐 Security — First Run Checklist
 
-- **Change the default admin password immediately.** Default login is `admin` / `admin123` (demo user `demo` / `demo123`). Change it from the dashboard or by updating the admin user in the database, then delete the demo user if you do not need it.
+- **There is no default admin/demo login.** The admin account is only seeded on first boot when `ADMIN_PASSWORD` is set in the environment (demo user only when `DEMO_PASSWORD` is set, with $0.00 balance). Use a strong `ADMIN_PASSWORD`, and do not set `DEMO_PASSWORD` in production.
 - **Set `JWT_SECRET` in your environment.** It is required (at least 32 characters) and the server will not boot without it — there is no fallback value in `config.js`.
 - **Never put a provider API key, payment-gateway secret, or wallet private key in code or in chat.** Provider keys go in Admin → Providers, gateway credentials in Admin → Settings, and only the admin who owns the account enters them.
 - **Provider API keys are stored in the local SQLite database.** Keep `boostpanel.db` out of any public repo and back it up privately.

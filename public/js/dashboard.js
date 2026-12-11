@@ -1,6 +1,11 @@
 
 
 let currentUser = null;
+// Escape user-controlled values before innerHTML interpolation (stored XSS
+// via ticket subject/message, username, order link, transaction id, ...).
+function esc(s) {
+  return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
 let currentCurrency = localStorage.getItem('bp_currency') || 'USD';
 let currentTheme = localStorage.getItem('bp_theme') || 'light';
 let bdtRate = 120.0;
@@ -525,7 +530,7 @@ async function loadUserOrders(silent = false) {
       } else if (o.status === 'In progress') {
         modeBadge = `<div style="font-size: 0.72rem; color: #2563eb; font-weight: 600;"><svg class="ic ic-spin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg> REA Engine Active</div>`;
       } else if (o.error_message) {
-        modeBadge = `<div style="font-size: 0.72rem; color: #dc2626; font-weight: 600;" title="${o.error_message}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg> ${o.error_message.length > 40 ? o.error_message.substring(0, 37) + '...' : o.error_message}</div>`;
+        modeBadge = `<div style="font-size: 0.72rem; color: #dc2626; font-weight: 600;" title="${esc(o.error_message)}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg> ${esc(o.error_message.length > 40 ? o.error_message.substring(0, 37) + '...' : o.error_message)}</div>`;
       } else if (o.provider_id) {
         modeBadge = `<div style="font-size: 0.72rem; color: #2563eb; font-weight: 600;"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg> Forwarding to Upstream...</div>`;
       } else {
@@ -537,13 +542,13 @@ async function loadUserOrders(silent = false) {
           <td><strong style="cursor: pointer; color: var(--primary);" onclick="openOrderDetailsModal(${o.id})">#${o.id}</strong></td>
           <td style="font-size:0.8rem; color:var(--text-muted);">${dateStr}</td>
           <td>
-            <div style="font-weight: 600; max-width: 240px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;" title="${o.service_name}">
-              ${o.service_name}
+            <div style="font-weight: 600; max-width: 240px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;" title="${esc(o.service_name)}">
+              ${esc(o.service_name)}
             </div>
             ${modeBadge}
           </td>
           <td>
-            <a href="${o.link}" target="_blank" style="color:var(--primary); text-decoration:none; font-size:0.85rem;" title="${o.link}">
+            <a href="${esc(o.link)}" target="_blank" rel="noopener noreferrer" style="color:var(--primary); text-decoration:none; font-size:0.85rem;" title="${esc(o.link)}">
               <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg> Link
             </a>
           </td>
@@ -686,7 +691,7 @@ function renderDashServices() {
         <td>$ ${s.rate.toFixed(4)}</td>
         <td>${s.min.toLocaleString()}</td>
         <td>${s.max.toLocaleString()}</td>
-        <td>${s.avg_time || 'Instant'}</td>
+        <td>${esc(s.avg_time || 'Instant')}</td>
         <td>${s.refill ? '<span class="badge-refill">Refill</span>' : '<span class="badge-norefill">No Refill</span>'}</td>
         <td>
           <button class="btn btn-primary btn-sm" onclick="selectServiceForOrder(${s.id}, '${s.category_name.replace(/'/g, "\\'")}')">
@@ -865,10 +870,10 @@ async function loadDepositHistory() {
         <tr>
           <td><strong>#${p.id}</strong></td>
           <td style="font-size:0.8rem; color:var(--text-muted);">${dateStr}</td>
-          <td><strong>${p.method}</strong></td>
+          <td><strong>${esc(p.method)}</strong></td>
           <td>$ ${p.amount_usd.toFixed(2)}</td>
           <td>৳ ${p.amount_bdt ? p.amount_bdt.toFixed(2) : '-'}</td>
-          <td><code>${p.transaction_id}</code></td>
+          <td><code>${esc(p.transaction_id)}</code></td>
           <td>${statusBadge}</td>
         </tr>
       `;
@@ -904,8 +909,8 @@ async function loadUserTickets() {
       html += `
         <tr>
           <td><strong>#${t.id}</strong></td>
-          <td><strong>${t.subject}</strong></td>
-          <td>${t.reference_id || '-'}</td>
+          <td><strong>${esc(t.subject)}</strong></td>
+          <td>${esc(t.reference_id || '-')}</td>
           <td>${badge}</td>
           <td style="font-size:0.8rem; color:var(--text-muted);">${dateStr}</td>
           <td>
@@ -988,7 +993,7 @@ async function openTicketThreadModal(ticketId) {
             <span style="color:${isAdmin ? 'var(--primary)' : 'inherit'};">${senderName}</span>
             <span style="color:var(--text-muted);">${dateStr}</span>
           </div>
-          <div style="font-size:0.9rem; line-height:1.5; white-space:pre-wrap;">${m.message}</div>
+          <div style="font-size:0.9rem; line-height:1.5; white-space:pre-wrap;">${esc(m.message)}</div>
         </div>
       `;
     });
@@ -1138,7 +1143,7 @@ async function loadAdminOrders() {
       html += `
         <tr>
           <td><strong>#${o.id}</strong></td>
-          <td><strong>${o.username}</strong></td>
+          <td><strong>${esc(o.username)}</strong></td>
           <td><div style="font-weight:600; max-width:200px; overflow:hidden; text-overflow:ellipsis;">${o.service_name}</div></td>
           <td><a href="${o.link}" target="_blank" style="color:var(--primary); font-size:0.8rem;"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></td>
           <td>${o.quantity}</td>
@@ -1317,15 +1322,15 @@ async function loadAdminUsers() {
       html += `
         <tr>
           <td><strong>#${u.id}</strong></td>
-          <td><strong>${u.username}</strong></td>
-          <td>${u.email}</td>
+          <td><strong>${esc(u.username)}</strong></td>
+          <td>${esc(u.email)}</td>
           <td><span class="brand-badge">${u.role}</span></td>
           <td style="font-weight:700; color:var(--success);">$ ${u.balance.toFixed(4)}</td>
           <td>$ ${u.spent.toFixed(2)}</td>
           <td><span class="status-badge status-${u.status === 'active' ? 'Completed' : 'Canceled'}">${u.status}</span></td>
           <td>
             <div style="display:flex; gap:6px;">
-              <button class="btn btn-outline btn-sm" onclick="adjustUserBalance(${u.id}, '${u.username}')" title="Adjust Funds">
+              <button class="btn btn-outline btn-sm" data-username="${esc(u.username)}" onclick="adjustUserBalance(${u.id}, this.dataset.username)" title="Adjust Funds">
                 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" x2="12" y1="2" y2="22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg> Funds
               </button>
               <button class="btn btn-danger btn-sm" onclick="toggleUserStatus(${u.id}, '${u.status}')">
@@ -1379,12 +1384,12 @@ async function loadAdminPayments() {
       html += `
         <tr>
           <td><strong>#${p.id}</strong></td>
-          <td><strong>${p.username}</strong></td>
-          <td>${p.method}</td>
+          <td><strong>${esc(p.username)}</strong></td>
+          <td>${esc(p.method)}</td>
           <td><strong>$ ${p.amount_usd.toFixed(2)}</strong></td>
           <td>৳ ${p.amount_bdt ? p.amount_bdt.toFixed(2) : '-'}</td>
-          <td><code>${p.transaction_id}</code></td>
-          <td>${p.sender_number || '-'}</td>
+          <td><code>${esc(p.transaction_id)}</code></td>
+          <td>${esc(p.sender_number || '-')}</td>
           <td><span class="status-badge status-${p.status === 'completed' ? 'Completed' : (p.status === 'pending' ? 'Pending' : 'Canceled')}">${p.status}</span></td>
           <td>
             ${isPending ? `
@@ -1428,9 +1433,9 @@ async function loadAdminTickets() {
       html += `
         <tr>
           <td><strong>#${t.id}</strong></td>
-          <td>${t.username}</td>
-          <td><strong>${t.subject}</strong></td>
-          <td>${t.reference_id || '-'}</td>
+          <td>${esc(t.username)}</td>
+          <td><strong>${esc(t.subject)}</strong></td>
+          <td>${esc(t.reference_id || '-')}</td>
           <td><span class="status-badge status-${t.status === 'open' ? 'Pending' : (t.status === 'answered' ? 'Completed' : 'Canceled')}">${t.status}</span></td>
           <td style="font-size:0.8rem; color:var(--text-muted);">${new Date(t.updated_at).toLocaleString()}</td>
           <td>
@@ -1940,7 +1945,7 @@ async function loadAdminBotFarm() {
         <tr>
           <td><strong>#${a.id}</strong></td>
           <td>
-            <strong>@${a.username}</strong>
+            <strong>@${esc(a.username)}</strong>
             ${a.notes ? `<div style="font-size:0.75rem; color:var(--danger);">${a.notes}</div>` : ''}
           </td>
           <td><span style="font-size:0.8rem; text-transform:uppercase; font-weight:600;"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg> ${a.platform}</span></td>

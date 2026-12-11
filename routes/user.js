@@ -8,6 +8,16 @@ const { heavyLimiter } = require('../lib/rateLimit');
 
 router.use(authenticateToken);
 
+function isValidOrderLink(link) {
+  if (typeof link !== 'string' || link.trim().length > 2048) return false;
+  try {
+    const u = new URL(link.trim());
+    return u.protocol === 'http:' || u.protocol === 'https:';
+  } catch {
+    return false;
+  }
+}
+
 
 router.get('/stats', (req, res) => {
   try {
@@ -66,14 +76,15 @@ router.get('/services', (req, res) => {
     let query = "SELECT * FROM services WHERE status = 'active'";
     const params = [];
 
-    if (category) {
+    if (typeof category === 'string' && category) {
       query += ' AND category_name = ?';
       params.push(category);
     }
 
-    if (search) {
-      query += ' AND (name LIKE ? OR id LIKE ? OR desc LIKE ?)';
-      params.push(`%${search}%`, `%${search}%`, `%${search}%`);
+    if (typeof search === 'string' && search) {
+      query += " AND (name LIKE ? ESCAPE '\\' OR id LIKE ? ESCAPE '\\' OR desc LIKE ? ESCAPE '\\')";
+      const like = `%${search.replace(/[\\%_]/g, '\\$&')}%`;
+      params.push(like, like, like);
     }
 
     query += ' ORDER BY category_name, id';
@@ -95,10 +106,13 @@ router.get('/services', (req, res) => {
 
 
 router.post('/orders/new', heavyLimiter, (req, res) => {
-  const { service_id, link, quantity } = req.body;
+  const { service_id, link, quantity } = req.body || {};
 
   if (!service_id || !link || !quantity) {
     return res.status(400).json({ error: 'Service ID, link, and quantity are required' });
+  }
+  if (!isValidOrderLink(link)) {
+    return res.status(400).json({ error: 'Link must be a valid http(s) URL' });
   }
 
   const qty = parseInt(quantity, 10);
@@ -164,12 +178,12 @@ router.post('/orders/new', heavyLimiter, (req, res) => {
 
 
 router.post('/orders/mass', heavyLimiter, (req, res) => {
-  const { mass_data } = req.body;
+  const { mass_data } = req.body || {};
   if (!mass_data || typeof mass_data !== 'string') {
     return res.status(400).json({ error: 'Mass data input is required' });
   }
 
-  const lines = mass_data.trim().split('\n');
+  const lines = mass_data.trim().split('\n').slice(0, 500);
   const results = [];
   let user = db.prepare('SELECT * FROM users WHERE id = ?').get(req.user.id);
 
@@ -187,7 +201,7 @@ router.post('/orders/mass', heavyLimiter, (req, res) => {
     const serviceId = parseInt(sidStr, 10);
     const qty = parseInt(qtyStr, 10);
 
-    if (isNaN(serviceId) || !link || isNaN(qty) || qty <= 0) {
+    if (isNaN(serviceId) || !isValidOrderLink(link) || isNaN(qty) || qty <= 0) {
       results.push({ line, error: 'Invalid service ID or quantity' });
       continue;
     }
@@ -251,18 +265,21 @@ router.get('/orders', (req, res) => {
     `;
     const params = [req.user.id];
 
-    if (status && status !== 'all') {
+    if (typeof status === 'string' && status && status !== 'all') {
       query += ' AND LOWER(o.status) = LOWER(?)';
       params.push(status);
     }
 
-    if (search) {
-      query += ' AND (o.id LIKE ? OR o.service_name LIKE ? OR o.link LIKE ?)';
-      params.push(`%${search}%`, `%${search}%`, `%${search}%`);
+    if (typeof search === 'string' && search) {
+      query += " AND (o.id LIKE ? ESCAPE '\\' OR o.service_name LIKE ? ESCAPE '\\' OR o.link LIKE ? ESCAPE '\\')";
+      const like = `%${search.replace(/[\\%_]/g, '\\$&')}%`;
+      params.push(like, like, like);
     }
 
     query += ' ORDER BY o.id DESC LIMIT ? OFFSET ?';
-    params.push(parseInt(limit), parseInt(offset));
+    const safeLimit = Math.min(200, Math.max(1, parseInt(limit, 10) || 50));
+    const safeOffset = Math.max(0, parseInt(offset, 10) || 0);
+    params.push(safeLimit, safeOffset);
 
     const orders = db.prepare(query).all(...params);
     res.json(orders);
@@ -306,9 +323,12 @@ router.get('/payments/methods', (req, res) => {
 });
 
 router.post('/payments/deposit', heavyLimiter, (req, res) => {
-  const { method, amount_bdt, amount_usd, transaction_id, sender_number, notes } = req.body;
+  const { method, amount_bdt, amount_usd, transaction_id, sender_number, notes } = req.body || {};
 
-  if (!method || !transaction_id) {
+  if (typeof method !== 'string' || typeof transaction_id !== 'string' || !method.trim() || !transaction_id.trim()
+      || method.length > 64 || transaction_id.length > 128
+      || (sender_number != null && typeof sender_number !== 'string')
+      || (notes != null && typeof notes !== 'string')) {
     return res.status(400).json({ error: 'Payment method and Transaction ID are required' });
   }
 
@@ -333,7 +353,7 @@ router.post('/payments/deposit', heavyLimiter, (req, res) => {
     bdt = usd * bdtRate;
   }
 
-  if (isNaN(usd) || usd <= 0) {
+  if (isNaN(usd) || usd <= 0 || usd > 100000 || !isFinite(usd) || !isFinite(bdt)) {
     return res.status(400).json({ error: 'Valid amount is required' });
   }
 
@@ -394,8 +414,10 @@ router.get('/tickets', (req, res) => {
 
 
 router.post('/tickets', (req, res) => {
-  const { subject, reference_id, message } = req.body;
-  if (!subject || !message) {
+  const { subject, reference_id, message } = req.body || {};
+  if (typeof subject !== 'string' || typeof message !== 'string' || !subject.trim() || !message.trim()
+      || subject.length > 200 || message.length > 5000
+      || (reference_id != null && (typeof reference_id !== 'string' || reference_id.length > 64))) {
     return res.status(400).json({ error: 'Subject and message are required' });
   }
 
@@ -439,8 +461,8 @@ router.get('/tickets/:id', (req, res) => {
 
 
 router.post('/tickets/:id/reply', (req, res) => {
-  const { message } = req.body;
-  if (!message || !message.trim()) return res.status(400).json({ error: 'Message cannot be empty' });
+  const { message } = req.body || {};
+  if (typeof message !== 'string' || !message.trim() || message.length > 5000) return res.status(400).json({ error: 'Message cannot be empty' });
 
   const ticket = db.prepare('SELECT * FROM tickets WHERE id = ? AND user_id = ?').get(req.params.id, req.user.id);
   if (!ticket) return res.status(404).json({ error: 'Ticket not found' });

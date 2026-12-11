@@ -12,6 +12,7 @@ const app = express();
 // Render terminates TLS and proxies; trust X-Forwarded-For so req.ip is the
 // real client IP (rate limiting depends on it).
 app.set('trust proxy', 1);
+app.disable('x-powered-by');
 
 app.use(securityHeaders);
 
@@ -35,8 +36,14 @@ app.use(cors((req, callback) => {
   callback(null, { origin: allowedOrigins, credentials: true });
 }));
 
-app.use(express.json());
-app.use(express.urlencoded({ extended: true }));
+app.use(express.json({ limit: '256kb' }));
+app.use(express.urlencoded({ extended: true, limit: '256kb' }));
+// Express 5 leaves req.body undefined for non-JSON requests; route handlers
+// destructure it, so normalise to {} to avoid 500s on malformed calls.
+app.use((req, res, next) => {
+  if (!req.body || typeof req.body !== 'object') req.body = {};
+  next();
+});
 app.use(cookieParser());
 
 
@@ -89,14 +96,15 @@ app.get('/public-api/services', (req, res) => {
     let query = "SELECT id, category_name, name, rate, min, max, avg_time, desc, refill FROM services WHERE status = 'active'";
     const params = [];
 
-    if (category && category !== 'All') {
+    if (typeof category === 'string' && category && category !== 'All') {
       query += ' AND category_name = ?';
       params.push(category);
     }
 
-    if (search) {
-      query += ' AND (name LIKE ? OR id LIKE ? OR desc LIKE ?)';
-      params.push(`%${search}%`, `%${search}%`, `%${search}%`);
+    if (typeof search === 'string' && search) {
+      query += " AND (name LIKE ? ESCAPE '\\' OR id LIKE ? ESCAPE '\\' OR desc LIKE ? ESCAPE '\\')";
+      const like = `%${search.replace(/[\\%_]/g, '\\$&')}%`;
+      params.push(like, like, like);
     }
 
     query += ' ORDER BY category_name, id';
@@ -232,6 +240,19 @@ app.get('/funds', (req, res) => {
 
 app.get('/signup', (req, res) => {
   res.redirect('/register');
+});
+
+// JSON 404 + error handler: never leak Express' default HTML stack traces.
+app.use((req, res) => {
+  res.status(404).json({ error: 'Not found' });
+});
+app.use((err, req, res, next) => {
+  const status = err && (err.status || err.statusCode);
+  if (status === 400 || status === 413) {
+    return res.status(status).json({ error: status === 413 ? 'Request body too large' : 'Invalid request body' });
+  }
+  console.error(err);
+  res.status(500).json({ error: 'Internal server error' });
 });
 
 const { startOrderWorker } = require('./orderWorker');

@@ -12,7 +12,7 @@ router.all('/', async (req, res) => {
   const params = { ...req.query, ...req.body };
   const { key, action } = params;
 
-  if (!key) {
+  if (!key || typeof key !== 'string') {
     return res.status(400).json({ error: 'apiKey is not specified. action is not specified.' });
   }
 
@@ -64,6 +64,14 @@ router.all('/', async (req, res) => {
 
       if (!serviceId || !link || !qty) {
         return res.status(400).json({ error: 'Missing required parameters: service, link, quantity' });
+      }
+      let linkOk = false;
+      try {
+        const u = new URL(String(link).trim());
+        linkOk = (u.protocol === 'http:' || u.protocol === 'https:') && String(link).length <= 2048;
+      } catch { linkOk = false; }
+      if (!linkOk) {
+        return res.status(400).json({ error: 'Link must be a valid http(s) URL' });
       }
 
       if (isNaN(qty) || qty <= 0) {

@@ -66,7 +66,7 @@ router.get('/orders', (req, res) => {
 
 
 router.patch('/orders/:id', (req, res) => {
-  const { status, start_count, remains } = req.body;
+  const { status, start_count, remains } = req.body || {};
   const orderId = req.params.id;
 
   try {
@@ -187,7 +187,7 @@ router.post('/payments/:id/verify-crypto', async (req, res) => {
 
 router.post('/orders/:id/refund', (req, res) => {
   const orderId = req.params.id;
-  const { reason } = req.body;
+  const { reason } = req.body || {};
 
   try {
     const order = db.prepare('SELECT * FROM orders WHERE id = ?').get(orderId);
@@ -220,7 +220,7 @@ router.get('/services', (req, res) => {
 });
 
 router.post('/services', (req, res) => {
-  const { name, category_name, rate, min, max, desc, refill, provider_id, provider_service_id, provider_rate } = req.body;
+  const { name, category_name, rate, min, max, desc, refill, provider_id, provider_service_id, provider_rate } = req.body || {};
   if (!name || !category_name || rate === undefined) {
     return res.status(400).json({ error: 'Name, category and rate are required' });
   }
@@ -250,7 +250,7 @@ router.post('/services', (req, res) => {
 });
 
 router.put('/services/:id', (req, res) => {
-  const { name, category_name, rate, min, max, desc, refill, status, provider_id, provider_service_id, provider_rate } = req.body;
+  const { name, category_name, rate, min, max, desc, refill, status, provider_id, provider_service_id, provider_rate } = req.body || {};
   try {
     const updates = [];
     const params = [];
@@ -287,7 +287,7 @@ router.delete('/services/:id', (req, res) => {
 
 
 router.post('/services/bulk-markup', (req, res) => {
-  const { percentage, category } = req.body;
+  const { percentage, category } = req.body || {};
   const pct = parseFloat(percentage);
 
   if (isNaN(pct)) return res.status(400).json({ error: 'Valid percentage is required' });
@@ -320,7 +320,7 @@ router.get('/users', (req, res) => {
 });
 
 router.patch('/users/:id/balance', (req, res) => {
-  const { amount, action } = req.body;
+  const { amount, action } = req.body || {};
   const amt = parseFloat(amount);
   if (isNaN(amt) || amt <= 0) return res.status(400).json({ error: 'Valid amount required' });
 
@@ -341,7 +341,7 @@ router.patch('/users/:id/balance', (req, res) => {
 });
 
 router.patch('/users/:id/status', (req, res) => {
-  const { status } = req.body;
+  const { status } = req.body || {};
   if (!['active', 'suspended', 'banned'].includes(status)) {
     return res.status(400).json({ error: 'Invalid status' });
   }
@@ -432,7 +432,7 @@ router.get('/tickets/:id', (req, res) => {
 });
 
 router.post('/tickets/:id/reply', (req, res) => {
-  const { message } = req.body;
+  const { message } = req.body || {};
   if (!message || !message.trim()) return res.status(400).json({ error: 'Message cannot be empty' });
 
   try {
@@ -451,7 +451,7 @@ router.post('/tickets/:id/reply', (req, res) => {
 });
 
 router.patch('/tickets/:id/status', (req, res) => {
-  const { status } = req.body;
+  const { status } = req.body || {};
   try {
     db.prepare('UPDATE tickets SET status = ?, updated_at = CURRENT_TIMESTAMP WHERE id = ?')
       .run(status, req.params.id);
@@ -481,7 +481,7 @@ router.get('/providers/presets', (req, res) => {
 });
 
 router.post('/providers', (req, res) => {
-  let { name, api_url, api_key, preset } = req.body;
+  let { name, api_url, api_key, preset } = req.body || {};
   let presetRow = null;
   if (preset) {
     presetRow = getProviderPreset(preset);
@@ -506,7 +506,7 @@ router.post('/providers', (req, res) => {
 });
 
 router.put('/providers/:id', (req, res) => {
-  let { name, api_url, api_key, status, preset, body_format, key_param, supports_refill, supports_cancel } = req.body;
+  let { name, api_url, api_key, status, preset, body_format, key_param, supports_refill, supports_cancel } = req.body || {};
   const providerId = req.params.id;
 
   const provider = db.prepare('SELECT * FROM providers WHERE id = ?').get(providerId);
@@ -644,7 +644,7 @@ router.get('/fulfillment-status', (req, res) => {
 });
 
 router.post('/fulfillment-mode', (req, res) => {
-  const { mode } = req.body;
+  const { mode } = req.body || {};
   if (mode !== 'live') {
     return res.status(400).json({ error: 'Only live mode is supported. The old smart and simulation modes marked orders Completed without a real provider delivery, so they were removed.' });
   }
@@ -670,8 +670,13 @@ router.get('/settings', (req, res) => {
 });
 
 router.post('/settings', (req, res) => {
-  const settings = req.body;
+  const settings = req.body || {};
   try {
+    for (const [k, v] of Object.entries(settings)) {
+      if (!/^[a-z0-9_]{1,64}$/.test(k) || (typeof v !== 'string' && typeof v !== 'number') || String(v).length > 2000) {
+        return res.status(400).json({ error: `Invalid setting: ${k}` });
+      }
+    }
     const updateSetting = db.prepare('INSERT OR REPLACE INTO settings (key, value) VALUES (?, ?)');
     const updateTx = db.transaction((obj) => {
       for (const [k, v] of Object.entries(obj)) {
@@ -703,7 +708,7 @@ router.get('/bot-accounts', (req, res) => {
 });
 
 router.post('/bot-accounts/import', (req, res) => {
-  const { text, platform = 'instagram' } = req.body;
+  const { text, platform = 'instagram' } = req.body || {};
   if (!text) return res.status(400).json({ error: 'Account text input is required' });
 
   try {
@@ -719,7 +724,7 @@ router.post('/bot-accounts/import', (req, res) => {
 });
 
 router.post('/bot-accounts', (req, res) => {
-  const { username, session_id, password, proxy, platform = 'instagram', ds_user_id, csrftoken } = req.body;
+  const { username, session_id, password, proxy, platform = 'instagram', ds_user_id, csrftoken } = req.body || {};
   if (!username || !session_id) {
     return res.status(400).json({ error: 'Username and Session ID are required' });
   }

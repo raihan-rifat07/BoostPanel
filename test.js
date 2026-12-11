@@ -39,7 +39,7 @@ server.listen(PORT, async () => {
     const demoLogin = await request('/auth/login', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ username: 'demo', password: 'demo123' })
+      body: JSON.stringify({ username: 'demo', password: process.env.DEMO_PASSWORD || 'demo1234' })
     });
     console.log('Login Demo User:', demoLogin.body.success ? 'PASS' : 'FAIL');
     const demoToken = demoLogin.body.token;
@@ -133,7 +133,7 @@ server.listen(PORT, async () => {
     const adminLogin = await request('/auth/login', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ username: 'admin', password: 'admin123' })
+      body: JSON.stringify({ username: 'admin', password: process.env.ADMIN_PASSWORD || 'admin123' })
     });
     console.log('Admin login:', adminLogin.body.success ? 'PASS' : 'FAIL');
     const adminToken = adminLogin.body.token;
